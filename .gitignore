@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Build and local tool output
+dist/
+.vite/
+
+# Operating-system files
+.DS_Store

@@ -1,0 +1,222 @@
+.route-meta {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.route-meta-item {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 26px;
+  border-left: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+.route-meta-item:first-child {
+  border-left: none;
+}
+
+.route-meta-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  letter-spacing: 0.03em;
+}
+
+.route-meta-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.timeline {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  gap: 0;
+}
+
+.timeline-stop {
+  position: relative;
+  flex: 1;
+  min-width: 168px;
+  padding-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* connecting track with a sleeper-tie pattern, like a rail line diagram */
+.timeline-stop::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gray-300) 0px,
+    var(--gray-300) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+.timeline-stop::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gray-300);
+}
+
+.timeline-stop:first-child::before,
+.timeline-stop:first-child::after {
+  left: 7px;
+}
+
+.timeline-stop:last-child::before,
+.timeline-stop:last-child::after {
+  right: calc(100% - 7px);
+}
+
+.timeline-stop--done::before {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--gray-500) 0px,
+    var(--gray-500) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+.timeline-stop--done::after {
+  background: var(--gray-500);
+}
+
+.timeline-dot {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  border: 2px solid var(--gray-300);
+  z-index: 1;
+}
+
+.timeline-stop--done .timeline-dot {
+  background: var(--gray-500);
+  border-color: var(--gray-500);
+}
+
+.timeline-stop--current .timeline-dot {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  box-shadow: 0 0 0 5px var(--marigold-soft);
+}
+
+.timeline-code {
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+.timeline-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.timeline-stop--upcoming .timeline-name {
+  color: var(--gray-500);
+  font-weight: 600;
+}
+
+.timeline-time {
+  font-size: 13px;
+  color: var(--gray-700);
+}
+
+.timeline-detail {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.timeline-detail-sep {
+  margin: 0 6px;
+}
+
+@media (max-width: 820px) {
+  .route-meta-item {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .route-meta-item:first-child {
+    border-top: none;
+  }
+
+  .timeline {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .timeline-stop {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    padding-top: 0;
+    padding-left: 26px;
+  }
+
+  .timeline-stop::before,
+  .timeline-stop::after {
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    right: auto;
+    width: 6px;
+    height: 100%;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--gray-300) 0px,
+      var(--gray-300) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  }
+
+  .timeline-stop--done::before {
+    background-image: repeating-linear-gradient(
+      180deg,
+      var(--gray-500) 0px,
+      var(--gray-500) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  }
+
+  .timeline-stop--done::after {
+    background: var(--gray-500);
+  }
+
+  .timeline-dot {
+    top: 2px;
+    left: 0;
+  }
+
+  .timeline-name {
+    min-width: 120px;
+  }
+}

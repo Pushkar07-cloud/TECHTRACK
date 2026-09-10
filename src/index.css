@@ -1,0 +1,148 @@
+/* ---------------------------------------------------
+   RailETA — global design tokens & base styles
+   Palette nods to Indian Railways signage: deep signal
+   indigo, marigold-amber for live/alert states, warm
+   off-white paper background.
+--------------------------------------------------- */
+
+:root {
+  --bg: #faf8f3;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f2efe6;
+  --ink: #17160f;
+  --gray-700: #4d4b3f;
+  --gray-500: #837f6d;
+  --gray-300: #c6c1ab;
+  --line: #e4dfcf;
+
+  --indigo: #1e2f5c;
+  --indigo-soft: #eef1f8;
+  --marigold: #e8871e;
+  --marigold-soft: #fbeedb;
+  --signal-green: #2f6d3f;
+  --signal-red: #b3401e;
+
+  --accent: var(--marigold);
+  --accent-ink: #241300;
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --container: 1320px;
+  --gutter: clamp(20px, 4vw, 64px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+  font-feature-settings: "tnum" 1;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* shared layout helpers */
+
+.shell {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding: 56px var(--gutter) 72px;
+}
+
+.section-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.section-index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gray-500);
+  letter-spacing: 0.02em;
+  margin-bottom: 28px;
+}
+
+.section-index::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--gray-300);
+}
+
+.section-heading {
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  max-width: 760px;
+}
+
+.section-sub {
+  margin-top: 14px;
+  max-width: 540px;
+  color: var(--gray-700);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* small credit chip used near the logo / in the footer */
+.credit-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--gray-500);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* visible focus states for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

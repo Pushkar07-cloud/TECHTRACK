@@ -1,0 +1,197 @@
+.status-board {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 2.1fr 1.9fr 0.55fr 0.5fr 0.75fr 0.7fr 1.15fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s ease;
+}
+
+/* data rows render as <button>, so reset native button chrome back to
+   matching the plain grid row look of the (non-interactive) header row */
+button.status-row {
+  width: 100%;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  background: var(--bg-raised);
+  text-align: left;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+}
+
+.status-row:not(.status-row--head):hover {
+  background: var(--bg-sunken);
+}
+
+.status-row--active {
+  background: var(--indigo-soft);
+  box-shadow: inset 3px 0 0 var(--indigo);
+}
+
+.status-row--active:hover {
+  background: var(--indigo-soft);
+}
+
+.status-row--head {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--gray-500);
+}
+
+.status-train {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-number {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.status-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.status-type {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+
+.status-type--rajdhani {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.status-type--shatabdi {
+  background: var(--marigold-soft);
+  color: #9a5811;
+}
+
+.status-type--vande-bharat {
+  background: #e7f2ea;
+  color: var(--signal-green);
+}
+
+.status-type--duronto {
+  background: var(--bg-sunken);
+  color: var(--gray-700);
+}
+
+.status-dest {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--gray-700);
+}
+
+.status-dest-arrow {
+  color: var(--gray-300);
+}
+
+.status-dest-city {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.status-zone,
+.status-mono {
+  font-size: 13px;
+  color: var(--gray-700);
+}
+
+.status-eta {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.status-eta-unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--gray-500);
+}
+
+.status-flag {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray-700);
+  white-space: nowrap;
+}
+
+.status-flag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.status-flag--on-time {
+  color: var(--signal-green);
+}
+
+.status-flag--delayed {
+  color: var(--signal-red);
+}
+
+.status-flag--boarding {
+  color: var(--marigold);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .status-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "train dest"
+      "zone pf"
+      "sch eta"
+      "status status";
+    row-gap: 10px;
+  }
+
+  .status-row--head {
+    display: none;
+  }
+
+  .status-train {
+    grid-area: train;
+  }
+  .status-dest {
+    grid-area: dest;
+  }
+  .status-flag {
+    grid-area: status;
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
