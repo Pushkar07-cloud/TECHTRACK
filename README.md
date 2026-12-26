@@ -2,6 +2,8 @@
 
 A clean, responsive **Indian Railways train tracking UI** built with **React**, **TypeScript**, **Vite**, and custom CSS.
 
+**Live Demo:** [techtrack-prototype.vercel.app](https://techtrack-prototype.vercel.app)
+
 > **Note:** Train schedules, delays, and route timelines currently use structured mock data in `src/data/mockTrains.ts` — no live backend or railway API is connected yet.
 
 ---
