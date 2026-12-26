@@ -1,39 +1,70 @@
 # RailETA — Dynamic Train ETA
 
-React + TypeScript + Vite + plain CSS. Train data lives in
-`src/data/mockTrains.ts`; nothing is connected to a live API yet.
+A clean, responsive **Indian Railways train tracking UI** built with **React**, **TypeScript**, **Vite**, and custom CSS.
 
-## Getting started
+> **Note:** Train schedules, delays, and route timelines currently use structured mock data in `src/data/mockTrains.ts` — no live backend or railway API is connected yet.
+
+---
+
+## Features
+
+- **Train Search** — Filter trains by station code, name, or train number and select an active train.
+- **Live Status Board** — Tabular departure board showing status (`on-time`, `delayed`, `boarding`); click any row to inspect its route.
+- **Route Timeline** — Station-by-station progression and schedule timeline for the selected train.
+- **Insights** — Summary metrics and visual stats derived from the tracked train dataset.
+- **Live Clock & Zero Bloat** — Lightweight 4-tab layout managed with plain React state (no Redux, router, or UI framework overhead).
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite
+- **Styling:** Plain CSS with custom design tokens (`src/index.css`)
+
+---
+
+## Getting Started
 
 ```bash
+git clone https://github.com/Pushkar07-cloud/raileta.git
+cd raileta
 npm install
 npm run dev
 ```
 
-Then open the local URL Vite prints (usually http://localhost:5173).
+Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-## Folder structure
+### Build for Production
 
+```bash
+npm run build
+npm run preview
 ```
+
+---
+
+## Project Structure
+
+```text
 src/
-  main.tsx                 entry point
-  App.tsx                   holds the active tab + selected train, renders one view at a time
-  types.ts                  shared TabId type
-  index.css                 design tokens (colors, type, spacing) + base styles
-  data/
-    mockTrains.ts            trains, per-train route timelines, route lookup helper
-  components/
-    Navbar.tsx / .css         tab navigation (Search / Live status / Route / Insights) + clock
-    TrainSearch.tsx / .css     Search tab — filters trains by station or number
-    TrainStatus.tsx / .css     Live status tab — departure board, click a row to select a train
-    RouteTimeline.tsx / .css   Route tab — timeline for the selected train
-    Insights.tsx / .css       Insights tab — editorial stats drawn from the tracked trains
-    Footer.tsx  / .css        brand + tab shortcuts
+├── main.tsx                     # App entry point
+├── App.tsx                      # Tab state & selected train
+├── types.ts                     # Shared TabId type
+├── index.css                    # Design tokens & base styles
+├── data/
+│   └── mockTrains.ts            # Mock trains, route timelines & lookup helpers
+└── components/
+    ├── Navbar.tsx / .css        # Navigation tabs + live clock
+    ├── TrainSearch.tsx / .css   # Station / train number search
+    ├── TrainStatus.tsx / .css   # Departure / status board
+    ├── RouteTimeline.tsx / .css # Selected train route view
+    ├── Insights.tsx / .css      # Derived stats view
+    └── Footer.tsx / .css        # Brand & tab shortcuts
 ```
 
-## Notes
+---
 
-- No backend, no state management library, no client-side routing — the
-  four tabs are plain React state in `App.tsx`.
-- Swap the contents of `src/data/mockTrains.ts` for real API data later
-  without needing to touch the components' markup.
+## Roadmap
+
+- Connect `src/data/mockTrains.ts` interfaces to a live Indian Railways running-status API without changing component markup.
+- Add client-side URL syncing for shareable train status links.
